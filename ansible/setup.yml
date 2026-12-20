@@ -1,0 +1,18 @@
+- hosts: kubernetes
+  become: true
+  tasks:
+    - name: Install packages
+      ansible.builtin.apt:
+        name: [docker.io, curl, conntrack]
+        state: present
+        update_cache: true
+    - name: Start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+    - name: Allow lab user to use Docker
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: true
